@@ -116,7 +116,8 @@ public class ContestServiceImpl implements ContestService {
     private Specification<Contest> buildSpecification(ContestFilterRequest filter) {
         return Specification
                 .where(ContestSpecifications.hasPlatform(filter.getPlatform()))
-                .and(ContestSpecifications.hasStatus(filter.getStatus()));
+                .and(ContestSpecifications.hasStatus(filter.getStatus()))
+                .and(ContestSpecifications.hasTitle(filter.getTitle()));
     }
 
     private Pageable buildPageable(ContestFilterRequest filter) {

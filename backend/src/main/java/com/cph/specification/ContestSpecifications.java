@@ -47,4 +47,12 @@ public final class ContestSpecifications {
         return (root, query, cb) ->
                 status == null ? cb.conjunction() : cb.equal(root.get("status"), status);
     }
+
+    /**
+     * Filters contests by title (case-insensitive substring match).
+     */
+    public static Specification<Contest> hasTitle(String title) {
+        return (root, query, cb) ->
+                (title == null || title.isBlank()) ? cb.conjunction() : cb.like(cb.lower(root.get("title")), "%" + title.toLowerCase() + "%");
+    }
 }
